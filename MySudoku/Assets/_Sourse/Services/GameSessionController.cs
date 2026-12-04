@@ -138,6 +138,7 @@ namespace Services
             _statsRepository.RegisterGameStarted(size, difficulty, isExtraMode);
 
             SetState(_playingState);
+            _signalBus.Fire(new GameStartedSignal());
         }
 
         /// <summary>Кнопка "Продолжить игру" в главном меню.</summary>
@@ -219,6 +220,7 @@ namespace Services
             _statsRepository.RegisterGameStarted(CurrentSize, CurrentDifficulty, IsExtraMode);
 
             SetState(_playingState);
+            _signalBus.Fire(new GameStartedSignal());
         }
 
         // ---------- Ходы игрока ----------
@@ -356,6 +358,7 @@ namespace Services
         private void HandleWon()
         {
             int finalScore = _scoreService.CurrentScore;
+            int coinsAwarded = 0;
 
             if (!ChillModeActive)
             {
@@ -363,11 +366,12 @@ namespace Services
                 _statsRepository.RegisterGameCompleted(
                     CurrentSize, CurrentDifficulty, IsExtraMode, finalScore, _timerService.ElapsedSeconds, healthSpent);
 
-                _currencyService.Add(_currencyReward.GetReward(CurrentSize));
+                coinsAwarded = _currencyReward.GetReward(CurrentSize);
+                _currencyService.Add(coinsAwarded);
             }
 
             _saveService.ClearSave();
-            _signalBus.Fire(new BoardCompletedSignal { FinalScore = finalScore });
+            _signalBus.Fire(new BoardCompletedSignal { FinalScore = finalScore, CoinsAwarded = coinsAwarded });
         }
 
         private void HandleGameOver()

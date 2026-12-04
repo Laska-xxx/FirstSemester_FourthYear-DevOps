@@ -1187,7 +1187,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Russian
+  m_text: Crash
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -3879,7 +3879,7 @@ MonoBehaviour:
   _tutorialButton: {fileID: 33666032}
   _chillModeButton: {fileID: 1089093528}
   _chillModeButtonText: {fileID: 80558762}
-  _languageRussianButton: {fileID: 1804992211}
+  _testAnalyticsErrorButton: {fileID: 1804992211}
   _languageEnglishButton: {fileID: 2037915105}
 --- !u!1 &437548857
 GameObject:
@@ -4886,7 +4886,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &522118941
 RectTransform:
   m_ObjectHideFlags: 0
@@ -17090,7 +17090,7 @@ GameObject:
   - component: {fileID: 1804992212}
   - component: {fileID: 1804992211}
   m_Layer: 5
-  m_Name: Russian Button
+  m_Name: Crash Button
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19172,7 +19172,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2037915104
 RectTransform:
   m_ObjectHideFlags: 0

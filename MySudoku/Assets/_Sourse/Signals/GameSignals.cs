@@ -35,15 +35,27 @@ namespace Signals
         public int Delta;
     }
 
+    public struct GameStartedSignal { }
+
     public struct BoardCompletedSignal
     {
         public int FinalScore;
+        public int CoinsAwarded;
     }
 
     public struct HintUsedSignal
     {
         public bool WasFree;
     }
+
+    public struct HintPurchaseOfferedSignal { }
+
+    public struct ExtraLifePurchasedSignal
+    {
+        public int Amount;
+    }
+
+    public struct AnalyticsTestErrorRequestedSignal { }
 
     public struct ReturnedToMainMenuSignal { }
 

@@ -61,6 +61,7 @@ namespace Services
             if (!_currency.TrySpend(ReviveCost)) return false;
 
             _health = 1;
+            _signalBus.Fire(new ExtraLifePurchasedSignal { Amount = ReviveCost });
             return true;
         }
     }

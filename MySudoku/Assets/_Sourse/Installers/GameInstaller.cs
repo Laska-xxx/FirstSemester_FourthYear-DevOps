@@ -3,6 +3,7 @@ using System.IO;
 using UnityEngine;
 using Zenject;
 
+using Analytics;
 using Controllers;
 using Core.Board;
 using Core.Generation;
@@ -57,8 +58,12 @@ namespace Installers
             Container.DeclareSignal<HealthDepletedSignal>();
             Container.DeclareSignal<ComboChangedSignal>();
             Container.DeclareSignal<ScoreChangedSignal>();
+            Container.DeclareSignal<GameStartedSignal>();
             Container.DeclareSignal<BoardCompletedSignal>();
             Container.DeclareSignal<HintUsedSignal>();
+            Container.DeclareSignal<HintPurchaseOfferedSignal>();
+            Container.DeclareSignal<ExtraLifePurchasedSignal>();
+            Container.DeclareSignal<AnalyticsTestErrorRequestedSignal>();
             Container.DeclareSignal<ReturnedToMainMenuSignal>();
             Container.DeclareSignal<GameOverSignal>();
             Container.DeclareSignal<ThemeChangedSignal>();
@@ -170,6 +175,8 @@ namespace Installers
             Container.Bind<ILocalizationService>().To<LocalizationService>().AsSingle();
 
             Container.BindInterfacesAndSelfTo<GameSessionController>().AsSingle();
+            Container.BindInterfacesAndSelfTo<SudokuAnalytics>().AsSingle();
+            Container.BindInitializableExecutionOrder<SudokuAnalytics>(-10);
         }
 
         // ---------- Controllers (плюс GameController — единственный НЕ MonoBehaviour) ----------

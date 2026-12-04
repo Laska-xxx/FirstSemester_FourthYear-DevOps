@@ -66,7 +66,11 @@ namespace Controllers
         private void OnHealthDepleted(HealthDepletedSignal signal) => ShowFor(Kind.ExtraLife);
 
         /// <summary>Вызывается GameController, когда игрок нажал подсказку, а бесплатная уже потрачена.</summary>
-        public void RequestHintPurchase() => ShowFor(Kind.ExtraHint);
+        public void RequestHintPurchase()
+        {
+            ShowFor(Kind.ExtraHint);
+            _signalBus.Fire(new HintPurchaseOfferedSignal());
+        }
 
         private void ShowFor(Kind kind)
         {
